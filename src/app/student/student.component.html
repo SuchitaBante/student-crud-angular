@@ -1,0 +1,81 @@
+<h2 class="text-center mb-4">STUDENT CRUD</h2>
+
+
+<form (ngSubmit)="onSubmit()" class="card p-4 shadow">
+
+    <div class="row mb-3">
+        <div class="col">
+            <input type="text" class="form-control" placeholder="First Name" [(ngModel)]="student.firstName"
+                name="firstName" required>
+        </div>
+
+        <div class="col">
+            <input type="text" class="form-control" placeholder="Last Name" [(ngModel)]="student.lastName"
+                name="lastName" required>
+        </div>
+    </div>
+
+    <div class="row mb-3">
+        <div class="col">
+            <input type="email" class="form-control" placeholder="Email" [(ngModel)]="student.email" name="email"
+                required>
+        </div>
+
+        <div class="col">
+            <input type="text" class="form-control" placeholder="Contact" [(ngModel)]="student.contact" name="contact"
+                required>
+        </div>
+    </div>
+
+    <div class="form-check mb-3">
+        <input type="checkbox" class="form-check-input" [(ngModel)]="student.isConfirm" name="isConfirm">
+        <label class="form-check-label">Confirm</label>
+    </div>
+
+    <button class="btn btn-primary w-100">
+        {{ editMode ? 'Update Student' : 'Add Student' }}
+    </button>
+
+</form>
+
+
+<table class="table table-bordered table-hover mt-4 shadow">
+
+    <thead class="table-dark">
+        <tr>
+            <th>Sr No</th>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Contact</th>
+            <th>Confirm</th>
+            <th class="text-center">Action</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        <tr *ngFor="let s of students; let i = index">
+            <td>{{ i + 1 }}</td>
+            <td>{{ s.firstName }} {{ s.lastName }}</td>
+            <td>{{ s.email }}</td>
+            <td>{{ s.contact }}</td>
+            <td>
+                <span class="badge" [ngClass]="s.isConfirm ? 'bg-success' : 'bg-danger'">
+                    {{ s.isConfirm ? 'Yes' : 'No' }}
+                </span>
+            </td>
+
+            <td class="text-center">
+
+                
+                <button class="btn btn-outline-primary btn-sm me-2" (click)="editStudent(s)">
+                    <i class="bi bi-pencil-square"></i>
+                </button>
+
+        
+                <button class="btn btn-outline-danger btn-sm" (click)="deleteStudent(s.id)">
+                    <i class="bi bi-trash"></i>
+                </button>
+
+            </td>
+        </tr>
+    </tbody>
